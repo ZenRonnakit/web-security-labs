@@ -117,13 +117,13 @@ db.execute(query, (category,))
 
 ## 6. Lessons Learned
 
-The biggest shift for me was realizing that you don't go looking for the hidden data directly — you probe the *input* for how the application handles it. Before testing, there's no way to know unreleased products exist; the vulnerability is found by testing whether the `category` parameter is treated as data or as code, and the hidden rows are just a consequence you uncover afterward.
+The thing that confused me most at first was this: if I don't even know there's hidden data, why would I test for it? What made it click is that you're not really hunting for the hidden products. You're just checking how the app handles your input. The hidden rows only turn up afterwards, as a result. That changed the way I look at parameters now.
 
-I also made a mistake on my first payload by adding an extra closing quote (`' OR 1=1'--`), because it felt like every quote needs to be balanced. That broke the syntax. The lesson was that the `--` comment handles the balancing for me — it comments out the query's own trailing quote, so I don't add my own.
+My first payload was actually wrong. I wrote ' OR 1=1'-- with an extra quote, because I thought I had to close every quote I open. It just gave me another 500. Then I realised the -- already comments out the query's own closing quote, so I don't need to add one myself. Small thing, but it took me a while to see it.
 
-Finally, I learned to read the `500 Internal Server Error` as a signal rather than a failure. A broken response to a single quote is the server confirming that my input reaches the query, and a verbose error can also leak which database is running — information that makes the next step of the attack easier.
+I also used to assume an error means I did something wrong. Here the 500 was the useful part — it told me my input was reaching the query. And a detailed error can even show which database is running, which would make the next step easier for an attacker.
 
-In a real application, I would treat every user-controllable parameter as a potential injection point, test input handling systematically rather than guessing at specific secrets, and flag any endpoint that returns raw database errors.
+Next time I look at a web app, I think I'll just test every input the same way instead of trying to guess where the bug is.
 
 ---
 
