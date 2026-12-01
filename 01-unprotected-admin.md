@@ -31,6 +31,7 @@ The site has an admin panel that isn't protected by any login or permission chec
 First I just browsed the site as a normal user. The only links are `Home` and `My account` — there's no link to any admin page anywhere.
 
 <img width="1762" height="939" alt="Screenshot 2026-12-01 223756" src="https://github.com/user-attachments/assets/db125cc7-766c-4362-b119-b5d02cda717f" />
+
 _The shop as a normal user. No admin link._
 
 ### 3.2 Finding the admin path with robots.txt
@@ -49,6 +50,7 @@ Disallow: /administrator-panel
 So the file that's supposed to hide the page from search engines actually told me where the admin panel is.
 
 <img width="799" height="420" alt="Screenshot 2026-12-01 224526" src="https://github.com/user-attachments/assets/32f511d6-2957-4216-b2e1-130d9272b650" />
+
 _robots.txt lists /administrator-panel._
 
 ### 3.3 Opening the admin panel
@@ -56,6 +58,7 @@ _robots.txt lists /administrator-panel._
 I went straight to `/administrator-panel` in the browser. It loaded the full admin page with a list of users and a Delete link next to each one. I wasn't logged in as an admin and nothing stopped me.
 
 <img width="1762" height="938" alt="Screenshot 2026-12-01 225419" src="https://github.com/user-attachments/assets/4a9e31b9-41a1-4f79-90f3-641afcbf743e" />
+
 _The admin panel opens with no login or permission check._
 
 ### 3.4 Deleting carlos
@@ -69,6 +72,7 @@ GET /administrator-panel/delete?username=carlos HTTP/2
 The response was `302 Found` back to the admin panel, which meant it worked.
 
 <img width="799" height="420" alt="Screenshot 2026-12-01 225533" src="https://github.com/user-attachments/assets/179aba95-a94a-4586-b2bf-858851a5ba26" />
+
 _The delete request and the 302 response._
 
 ### 3.5 Solved
@@ -76,6 +80,7 @@ _The delete request and the 302 response._
 The user carlos was removed, and the lab showed as solved.
 
 <img width="1763" height="914" alt="Screenshot 2026-12-01 225629" src="https://github.com/user-attachments/assets/95f328f7-3b8b-4c3c-a6c8-fa8b5fe15099" />
+
 _"User deleted successfully" and the lab is solved._
 
 ---
