@@ -30,8 +30,7 @@ The admin panel is only supposed to be used by "local" users. The app decides th
 ### 3.1 Try the admin panel
 After logging in as `wiener`, I went to `/admin`. It didn't let me in and said the admin interface is only available to local users. So the app isn't checking my role, it's checking where my request comes from.
 
-<!-- screenshot: /admin "local users only" message -->
-![Admin denied for non-local user](REPLACE_WITH_SCREENSHOT_1_URL)
+<img width="1760" height="937" alt="Screenshot 2026-12-02 024701" src="https://github.com/user-attachments/assets/042cb124-3aff-4f9a-8b16-048bbf9247e5" />
 
 *The admin panel says it's only for local users.*
 
@@ -50,8 +49,7 @@ X-Custom-IP-Authorization: 27.130.16.159
 
 That's my real IP, added by the server's infrastructure. So this is the header the app uses to check my location.
 
-<!-- screenshot: TRACE request + response showing the header -->
-![TRACE reveals X-Custom-IP-Authorization](REPLACE_WITH_SCREENSHOT_2_URL)
+<img width="799" height="420" alt="Screenshot 2026-12-02 024754" src="https://github.com/user-attachments/assets/f4fc5aec-49ec-4757-a1af-d13aba44be4d" />
 
 *TRACE echoes back the X-Custom-IP-Authorization header with my real IP.*
 
@@ -64,8 +62,7 @@ X-Custom-IP-Authorization: 127.0.0.1
 
 This time `/admin` returned `200 OK` with the full admin panel and the list of users. The app couldn't tell my fake header from a real one.
 
-<!-- screenshot: GET /admin with the header = 200 admin panel -->
-![Admin panel accessible with forged header](REPLACE_WITH_SCREENSHOT_3_URL)
+<img width="799" height="420" alt="Screenshot 2026-12-02 024905" src="https://github.com/user-attachments/assets/357033ef-1961-4cae-9812-754f3816d552" />
 
 *With the forged header, the admin panel loads.*
 
@@ -79,16 +76,14 @@ X-Custom-IP-Authorization: 127.0.0.1
 
 The response was `302 Found`, which meant the delete worked. I kept the header because the delete endpoint is behind the same local-only check.
 
-<!-- screenshot: delete request + 302 -->
-![Delete carlos request](REPLACE_WITH_SCREENSHOT_4_URL)
+<img width="799" height="421" alt="Screenshot 2026-12-02 024443" src="https://github.com/user-attachments/assets/5c86863f-2909-4a11-97d4-32034dee6150" />
 
 *Deleting carlos with the forged header.*
 
 ### 3.5 Solved
 carlos was deleted and the lab was marked solved.
 
-<!-- screenshot: solved banner -->
-![Solved](REPLACE_WITH_SCREENSHOT_5_URL)
+<img width="1762" height="938" alt="Screenshot 2026-12-02 024506" src="https://github.com/user-attachments/assets/c0e4fb9d-1ddb-4e13-b019-f3965704dcae" />
 
 *Lab solved.*
 
