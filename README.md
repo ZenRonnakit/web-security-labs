@@ -12,6 +12,7 @@ All the testing here was done inside PortSwigger's own sandboxed labs, which are
 |---|-----|--------------------|----------|
 | 01 | Unprotected admin functionality | Broken access control | [View](01-unprotected-admin.md) |
 | 02 | SQL injection in WHERE clause allowing retrieval of hidden data | SQL injection | [View](02-sqli-where-clause.md) |
+| 03 | Authentication bypass via information disclosure | Information disclosure | [View](03-auth-bypass-info-disclosure.md) |
  
 More labs will be added as I go.
  
