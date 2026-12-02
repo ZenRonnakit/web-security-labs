@@ -119,7 +119,7 @@ def admin_panel():
         abort(403)
     return render_admin_panel()
 
-@app.get("/administrator-panel/delete")
+@app.post("/administrator-panel/delete")
 @login_required
 def delete_user(username):
     if not current_user.is_admin:
