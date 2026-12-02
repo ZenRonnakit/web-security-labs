@@ -44,12 +44,12 @@ TRACE /admin HTTP/2
 In the echoed response there was a header I never sent:
 
 ```
-X-Custom-IP-Authorization: 27.130.16.159
+X-Custom-IP-Authorization: [my public IP — redacted]
 ```
 
-That's my real IP, added by the server's infrastructure. So this is the header the app uses to check my location.
+That was my real public IP, added by a reverse proxy sitting in front of the app. So this is the header the app uses to check my location.
 
-<img width="799" height="420" alt="Screenshot 2026-12-02 024754" src="https://github.com/user-attachments/assets/f4fc5aec-49ec-4757-a1af-d13aba44be4d" />
+<img width="799" height="420" alt="Screenshot 2026-12-02 024754" src="https://github.com/user-attachments/assets/3f835ee0-63ab-4456-862d-e5875e5e4d62" />
 
 *TRACE echoes back the X-Custom-IP-Authorization header with my real IP.*
 
